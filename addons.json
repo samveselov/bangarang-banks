@@ -1,0 +1,20 @@
+[
+ {
+  "id": "armenia",
+  "currency": "AMD",
+  "rates": "armenia.json",
+  "history": "year.json",
+  "title": {
+   "en": "Banks of Armenia",
+   "ru": "Банки Армении",
+   "hy": "Հայաստանի բանկեր",
+   "fr": "Banques d’Arménie"
+  },
+  "about": {
+   "en": "Cash and non-cash rates from the banks’ own sites, twice a day",
+   "ru": "Наличные и безналичные курсы с сайтов банков, два раза в день",
+   "hy": "Կանխիկ և անկանխիկ փոխարժեքներ բանկերի կայքերից, օրը երկու անգամ",
+   "fr": "Taux en espèces et par virement, pris sur les sites des banques deux fois par jour"
+  }
+ }
+]

@@ -1,8 +1,16 @@
 {
- "time": "2026-12-25T14:52:06+00:00",
+ "time": "2026-12-25T15:30:44+00:00",
  "banks": {
   "Acba": {
    "url": "https://acba.am/en",
+   "name": {
+    "ru": "Акба",
+    "en": "Acba"
+   },
+   "short": {
+    "ru": "АКБ",
+    "en": "ACB"
+   },
    "rates": {
     "cash": {
      "USD": [
@@ -31,10 +39,18 @@
      ]
     }
    },
-   "seconds": 3.4
+   "seconds": 1.6
   },
   "Evocabank": {
    "url": "https://www.evoca.am/en",
+   "name": {
+    "ru": "Эвокабанк",
+    "en": "Evocabank"
+   },
+   "short": {
+    "ru": "ЭВО",
+    "en": "EVO"
+   },
    "rates": {
     "cash": {
      "USD": [
@@ -93,10 +109,18 @@
      ]
     }
    },
-   "seconds": 1.6
+   "seconds": 0.7
   },
   "Araratbank": {
    "url": "https://www.araratbank.am/en/",
+   "name": {
+    "ru": "Араратбанк",
+    "en": "Araratbank"
+   },
+   "short": {
+    "ru": "АРБ",
+    "en": "ARB"
+   },
    "rates": {
     "cash": {
      "USD": [
@@ -171,10 +195,18 @@
      ]
     }
    },
-   "seconds": 2.3
+   "seconds": 0.4
   },
   "AMIO": {
    "url": "https://amiobank.am/en",
+   "name": {
+    "ru": "АМИО",
+    "en": "AMIO"
+   },
+   "short": {
+    "ru": "АМИ",
+    "en": "AMI"
+   },
    "rates": {
     "cash": {
      "USD": [
@@ -241,10 +273,18 @@
      ]
     }
    },
-   "seconds": 0.9
+   "seconds": 0.4
   },
   "Armeconombank": {
    "url": "https://www.aeb.am/en",
+   "name": {
+    "ru": "Армэкономбанк",
+    "en": "Armeconombank"
+   },
+   "short": {
+    "ru": "АЭБ",
+    "en": "AEB"
+   },
    "rates": {
     "cash": {
      "USD": [
@@ -307,10 +347,18 @@
      ]
     }
    },
-   "seconds": 1.6
+   "seconds": 0.5
   },
   "Unibank": {
    "url": "https://www.unibank.am/en/",
+   "name": {
+    "ru": "Юнибанк",
+    "en": "Unibank"
+   },
+   "short": {
+    "ru": "ЮНИ",
+    "en": "UNI"
+   },
    "rates": {
     "cash": {
      "USD": [
@@ -361,10 +409,18 @@
      ]
     }
    },
-   "seconds": 1.5
+   "seconds": 0.2
   },
   "VTB Armenia": {
    "url": "https://www.vtb.am/en/currency",
+   "name": {
+    "ru": "ВТБ",
+    "en": "VTB Armenia"
+   },
+   "short": {
+    "ru": "ВТБ",
+    "en": "VTB"
+   },
    "rates": {
     "cash": {
      "USD": [
@@ -411,10 +467,18 @@
      ]
     }
    },
-   "seconds": 3.7
+   "seconds": 0.4
   },
   "Converse": {
    "url": "https://conversebank.am/en/exchange-rate/",
+   "name": {
+    "ru": "Конверс",
+    "en": "Converse"
+   },
+   "short": {
+    "ru": "КОН",
+    "en": "CNV"
+   },
    "rates": {
     "cash": {
      "GEL": [
@@ -477,16 +541,84 @@
      ]
     }
    },
-   "seconds": 1.1
+   "seconds": 0.1
   },
   "Artsakhbank": {
    "url": "https://www.artsakhbank.am/en",
-   "rates": {},
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "seconds": 0.1
+   "name": {
+    "ru": "Арцахбанк",
+    "en": "Artsakhbank"
+   },
+   "short": {
+    "ru": "АРЦ",
+    "en": "ART"
+   },
+   "rates": {
+    "cash": {
+     "USD": [
+      355.0,
+      359.0
+     ],
+     "EUR": [
+      376.0,
+      386.0
+     ],
+     "RUB": [
+      4.03,
+      4.3
+     ],
+     "CHF": [
+      400.0,
+      418.0
+     ],
+     "GEL": [
+      130.0,
+      152.0
+     ],
+     "GBP": [
+      443.0,
+      466.0
+     ],
+     "CAD": [
+      232.0,
+      252.0
+     ]
+    },
+    "account": {
+     "USD": [
+      355.0,
+      360.0
+     ],
+     "EUR": [
+      377.0,
+      388.0
+     ],
+     "RUB": [
+      4.17,
+      4.45
+     ],
+     "CHF": [
+      403.0,
+      423.0
+     ],
+     "GBP": [
+      445.0,
+      467.0
+     ]
+    }
+   },
+   "seconds": 10.7
   },
   "Byblos": {
    "url": "https://www.byblosbankarmenia.am/en",
+   "name": {
+    "ru": "Библос",
+    "en": "Byblos"
+   },
+   "short": {
+    "ru": "БИБ",
+    "en": "BYB"
+   },
    "rates": {
     "cash": {
      "USD": [
@@ -521,7 +653,7 @@
      ]
     }
    },
-   "seconds": 0.6
+   "seconds": 0.3
   }
  }
 }
