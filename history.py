@@ -6,7 +6,7 @@ python3 history.py --data папка armenia.json   (добавить сегод
 import argparse, datetime, glob, json, os, sys
 
 YEREVAN = datetime.timezone(datetime.timedelta(hours=4))
-SHORT = ('RUB', 'USD', 'EUR')  # что показывает приложение
+SHORT = ('RUB', 'USD', 'EUR', 'CAD')  # что показывает приложение на графике
 KINDS = ('cash', 'account')
 
 
