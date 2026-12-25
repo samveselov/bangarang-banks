@@ -28,7 +28,7 @@ The files are in the [`data`](https://github.com/samveselov/bangarang-banks/tree
 
 **`history/`** has the same rates for each day and bank. A day is a day in Yerevan. The second reading of a day replaces the first, and a bank that did not answer keeps what it already had.
 
-**`year.json`** has roubles, dollars and euros only. `days` is the list of days, and every bank has a row of BUY and a row of SELL numbers for them. `0` means "same as the day before", `null` means "no rate that day".
+**`year.json`** has roubles, US dollars, euros and Canadian dollars only. `days` is the list of days, and every bank has a row of BUY and a row of SELL numbers for them. `0` means "same as the day before", `null` means "no rate that day".
 
 **`addons.json`** has one entry for each add-on: its `id`, the `currency` of the rates, the names of the files with the `rates` and their `history`, and a `title` and a short text `about` it in four languages. The file is edited in the `main` branch and copied to `data` with every collection. The app reads the list from here, so a new add-on needs a new entry and its files, not a new version of the app.
 
