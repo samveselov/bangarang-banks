@@ -1,5 +1,5 @@
 {
- "time": "2026-12-25T15:30:44+00:00",
+ "time": "2026-12-25T15:39:12+00:00",
  "banks": {
   "Acba": {
    "url": "https://acba.am/en",
@@ -39,7 +39,7 @@
      ]
     }
    },
-   "seconds": 1.6
+   "seconds": 3.4
   },
   "Evocabank": {
    "url": "https://www.evoca.am/en",
@@ -109,7 +109,7 @@
      ]
     }
    },
-   "seconds": 0.7
+   "seconds": 2.6
   },
   "Araratbank": {
    "url": "https://www.araratbank.am/en/",
@@ -195,7 +195,7 @@
      ]
     }
    },
-   "seconds": 0.4
+   "seconds": 2.3
   },
   "AMIO": {
    "url": "https://amiobank.am/en",
@@ -273,7 +273,7 @@
      ]
     }
    },
-   "seconds": 0.4
+   "seconds": 1.0
   },
   "Armeconombank": {
    "url": "https://www.aeb.am/en",
@@ -347,7 +347,7 @@
      ]
     }
    },
-   "seconds": 0.5
+   "seconds": 1.9
   },
   "Unibank": {
    "url": "https://www.unibank.am/en/",
@@ -409,7 +409,7 @@
      ]
     }
    },
-   "seconds": 0.2
+   "seconds": 1.9
   },
   "VTB Armenia": {
    "url": "https://www.vtb.am/en/currency",
@@ -467,7 +467,7 @@
      ]
     }
    },
-   "seconds": 0.4
+   "seconds": 7.4
   },
   "Converse": {
    "url": "https://conversebank.am/en/exchange-rate/",
@@ -541,7 +541,7 @@
      ]
     }
    },
-   "seconds": 0.1
+   "seconds": 1.0
   },
   "Artsakhbank": {
    "url": "https://www.artsakhbank.am/en",
@@ -553,61 +553,9 @@
     "ru": "АРЦ",
     "en": "ART"
    },
-   "rates": {
-    "cash": {
-     "USD": [
-      355.0,
-      359.0
-     ],
-     "EUR": [
-      376.0,
-      386.0
-     ],
-     "RUB": [
-      4.03,
-      4.3
-     ],
-     "CHF": [
-      400.0,
-      418.0
-     ],
-     "GEL": [
-      130.0,
-      152.0
-     ],
-     "GBP": [
-      443.0,
-      466.0
-     ],
-     "CAD": [
-      232.0,
-      252.0
-     ]
-    },
-    "account": {
-     "USD": [
-      355.0,
-      360.0
-     ],
-     "EUR": [
-      377.0,
-      388.0
-     ],
-     "RUB": [
-      4.17,
-      4.45
-     ],
-     "CHF": [
-      403.0,
-      423.0
-     ],
-     "GBP": [
-      445.0,
-      467.0
-     ]
-    }
-   },
-   "seconds": 10.7
+   "rates": {},
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "seconds": 0.2
   },
   "Byblos": {
    "url": "https://www.byblosbankarmenia.am/en",
@@ -653,7 +601,7 @@
      ]
     }
    },
-   "seconds": 0.3
+   "seconds": 0.4
   }
  }
 }
