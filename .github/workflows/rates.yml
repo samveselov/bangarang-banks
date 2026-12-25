@@ -1,11 +1,11 @@
-# Два раза в день читает открытые страницы курсов банков и сохраняет armenia.json в ветку data.
+# Два раза в день читает открытые страницы курсов банков и сохраняет курсы и историю в ветку data.
 name: Rates
 on:
   schedule:
     - cron: '17 7,12 * * *' # 11:17 и 16:17 в Ереване, GitHub может запустить позже
   push:
     branches: [main]
-    paths: [armenia.py, .github/workflows/rates.yml]
+    paths: [armenia.py, history.py, addons.json, .github/workflows/rates.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # Чужие страницы читаются в шаге, у которого нет ключа к репозиторию
       - name: Read the banks
         run: |
           git clone --quiet --depth 1 "https://github.com/$GITHUB_REPOSITORY" code
@@ -22,13 +23,10 @@ jobs:
         env:
           REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
         run: |
-          git clone --quiet --depth 1 --branch data "$REPO" data || {
-            git init --quiet data
-            git -C data checkout --quiet --orphan data
-            git -C data remote add origin "$REPO"
-          }
-          cp armenia.json data/
+          git clone --quiet --depth 1 --branch data "$REPO" data
+          env -u REPO python3 code/history.py --data data armenia.json
+          cp armenia.json code/addons.json data/
           cd data
-          git add armenia.json
+          git add .
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m "$(date -u +%FT%RZ)"
           git push --quiet origin data

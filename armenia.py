@@ -95,13 +95,33 @@ def load(name, url, pages):
             time.sleep(2)
 
 
+def sane(v):
+    return bool(v[0] and v[1] and v[0] <= v[1] <= v[0] * 1.6)
+
+
+# Имя и три буквы для приложения: по-русски и латиницей
+NAMES = {
+    'Acba': (('Акба', 'АКБ'), ('Acba', 'ACB')),
+    'Evocabank': (('Эвокабанк', 'ЭВО'), ('Evocabank', 'EVO')),
+    'Araratbank': (('Араратбанк', 'АРБ'), ('Araratbank', 'ARB')),
+    'AMIO': (('АМИО', 'АМИ'), ('AMIO', 'AMI')),
+    'Armeconombank': (('Армэкономбанк', 'АЭБ'), ('Armeconombank', 'AEB')),
+    'Unibank': (('Юнибанк', 'ЮНИ'), ('Unibank', 'UNI')),
+    'VTB Armenia': (('ВТБ', 'ВТБ'), ('VTB Armenia', 'VTB')),
+    'Converse': (('Конверс', 'КОН'), ('Converse', 'CNV')),
+    'Byblos': (('Библос', 'БИБ'), ('Byblos', 'BYB')),
+    'Artsakhbank': (('Арцахбанк', 'АРЦ'), ('Artsakhbank', 'ART')),
+}
+
+
 def one(name, pages=None):
     url, read = BANKS[name]
     start = time.time()
-    out = {'url': url, 'rates': {}}
+    ru, en = NAMES[name]
+    out = {'url': url, 'name': {'ru': ru[0], 'en': en[0]}, 'short': {'ru': ru[1], 'en': en[1]}, 'rates': {}}
     try:
         for kind, table in read(load(name, url, pages)).items():
-            good = {c: v for c, v in table.items() if c in CODES and v[0] and v[1] and v[0] <= v[1] <= v[0] * 1.6}
+            good = {c: v for c, v in table.items() if c in CODES and sane(v)}
             if good:
                 out['rates'][kind] = good
         if not out['rates'].get(CASH):
