@@ -3,17 +3,34 @@
 python3 armenia.py [--json файл] [--pages папка]   (--pages читает сохранённые страницы, без сети)
 Каждый банк читается отдельно: ответил один, упал другой, остальные на месте. Сомнительное число лучше потерять, чем показать.
 """
-import argparse, datetime, html, json, os, re, statistics, sys, time, urllib.request
-from concurrent.futures import ThreadPoolExecutor
+import argparse, datetime, html, json, os, re, statistics, sys, threading, time, urllib.request
 
 AGENT = 'Mozilla/5.0 (compatible; rates-check/1.0)'
 CODES = 'USD EUR RUB GBP GEL CHF AED CNY KZT CAD'.split()
 CASH, ACCOUNT = 'cash', 'account'
+LIMIT = 60  # секунд на все банки вместе
 
 
 def visible(page):
-    page = re.sub(r'(?s)<!--.*?-->|<(script|style|svg)\b.*?</\1>', ' ', page)
-    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', page)))
+    """Видимый текст страницы. Без регулярных выражений: на странице из тысяч «<!--» они считали бы минутами и задержали все банки."""
+    out, i, never = [], 0, set()  # never: чего дальше на странице уже нет, второй раз не ищем
+    while True:
+        j = page.find('<', i)
+        if j < 0:
+            break
+        out.append(page[i:j])
+        inside = re.match(r'(script|style|svg)\b', page[j + 1:j + 8])
+        for end in ('-->' if page.startswith('<!--', j) else '</%s>' % inside[1] if inside else '', '>'):
+            k = page.find(end, j + 1) if end and end not in never else -1
+            if k >= 0:
+                break
+            never.add(end)
+        if k < 0:
+            i = j
+            break
+        out.append(' ')
+        i = k + len(end)
+    return re.sub(r'\s+', ' ', html.unescape(''.join(out) + page[i:]))
 
 
 def rows(text):
@@ -96,7 +113,7 @@ def load(name, url, pages):
 
 
 def sane(v):
-    return bool(v[0] and v[1] and v[0] <= v[1] <= v[0] * 1.6)
+    return bool(v[0] and v[1] and 0 < v[0] <= v[1] <= v[0] * 1.6 and v[1] < 1e6)  # бесконечность испортила бы файл для всех
 
 
 # Имя и три буквы для приложения: по-русски и латиницей
@@ -114,11 +131,15 @@ NAMES = {
 }
 
 
+def blank(name):
+    ru, en = NAMES[name]
+    return {'url': BANKS[name][0], 'name': {'ru': ru[0], 'en': en[0]}, 'short': {'ru': ru[1], 'en': en[1]}, 'rates': {}}
+
+
 def one(name, pages=None):
     url, read = BANKS[name]
     start = time.time()
-    ru, en = NAMES[name]
-    out = {'url': url, 'name': {'ru': ru[0], 'en': en[0]}, 'short': {'ru': ru[1], 'en': en[1]}, 'rates': {}}
+    out = blank(name)
     try:
         for kind, table in read(load(name, url, pages)).items():
             good = {c: v for c, v in table.items() if c in CODES and sane(v)}
@@ -131,6 +152,19 @@ def one(name, pages=None):
         out['error'] = ('%s: %s' % (type(e).__name__, e))[:120]
     out['seconds'] = round(time.time() - start, 1)
     return out
+
+
+def everyone(pages=None):
+    """Все банки сразу. Сайт, который отдаёт страницу по капле, ждём не дольше LIMIT: остальные не должны пропасть из-за него."""
+    done = {}
+    threads = [threading.Thread(target=lambda n=n: done.__setitem__(n, one(n, pages)), daemon=True) for n in BANKS]
+    end = time.monotonic() + LIMIT
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(max(0, end - time.monotonic()))
+    ready = dict(done)  # опоздавший уже ничего не изменит
+    return {n: ready.get(n) or {**blank(n), 'error': 'не ответил за %d с' % LIMIT, 'seconds': LIMIT} for n in BANKS}
 
 
 def drop_odd(banks):
@@ -155,8 +189,7 @@ def main():
     a = a.parse_args()
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
-    with ThreadPoolExecutor(5) as pool:
-        banks = dict(zip(BANKS, pool.map(lambda n: one(n, a.pages), BANKS)))
+    banks = everyone(a.pages)
     dropped = drop_odd(banks)
     show = lambda t, c: '/'.join('%g' % x for x in t[c]) if t and c in t else '-'
     lines = []
@@ -171,7 +204,7 @@ def main():
         print('dropped:', ', '.join(dropped))
     if a.json:
         with open(a.json, 'w', encoding='utf-8') as f:
-            json.dump({'time': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'banks': banks}, f, ensure_ascii=False, indent=1)
+            json.dump({'time': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'banks': banks}, f, ensure_ascii=False, indent=1, allow_nan=False)
     if os.environ.get('GITHUB_ACTIONS'):  # итог виден на странице запуска
         print('::notice title=%s::%s' % (head, '%0A'.join(lines)))
     if ok < len(banks) / 2:
