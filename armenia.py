@@ -149,7 +149,8 @@ def one(name, pages=None):
             raise ValueError('курсов нет')
     except Exception as e:  # чужая страница может сломать что угодно, остальные банки от этого не страдают
         out['rates'] = {}
-        out['error'] = ('%s: %s' % (type(e).__name__, e))[:120]
+        # Часть ошибки мог написать сам сайт. Без знаков, из которых в журнале GitHub получаются команды
+        out['error'] = re.sub(r"[^\w .,()'/-]+", ' ', '%s: %s' % (type(e).__name__, str(e)[:200]))[:120]
     out['seconds'] = round(time.time() - start, 1)
     return out
 
