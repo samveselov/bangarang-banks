@@ -1,5 +1,5 @@
 {
- "time": "2026-12-26T01:55:17+00:00",
+ "time": "2026-12-26T14:12:20+00:00",
  "banks": {
   "Acba": {
    "url": "https://acba.am/en",
@@ -39,7 +39,7 @@
      ]
     }
    },
-   "seconds": 3.6
+   "seconds": 3.4
   },
   "Evocabank": {
    "url": "https://www.evoca.am/en",
@@ -109,7 +109,7 @@
      ]
     }
    },
-   "seconds": 1.4
+   "seconds": 1.6
   },
   "Araratbank": {
    "url": "https://www.araratbank.am/en/",
@@ -195,7 +195,7 @@
      ]
     }
    },
-   "seconds": 2.0
+   "seconds": 2.2
   },
   "AMIO": {
    "url": "https://amiobank.am/en",
@@ -273,7 +273,7 @@
      ]
     }
    },
-   "seconds": 0.8
+   "seconds": 0.7
   },
   "Armeconombank": {
    "url": "https://www.aeb.am/en",
@@ -347,7 +347,7 @@
      ]
     }
    },
-   "seconds": 1.8
+   "seconds": 2.2
   },
   "Unibank": {
    "url": "https://www.unibank.am/en/",
@@ -467,7 +467,7 @@
      ]
     }
    },
-   "seconds": 5.5
+   "seconds": 8.7
   },
   "Converse": {
    "url": "https://conversebank.am/en/exchange-rate/",
@@ -541,7 +541,7 @@
      ]
     }
    },
-   "seconds": 1.2
+   "seconds": 1.3
   },
   "Artsakhbank": {
    "url": "https://www.artsakhbank.am/en",
@@ -555,7 +555,7 @@
    },
    "rates": {},
    "error": "HTTPError  HTTP Error 403  Forbidden",
-   "seconds": 0.3
+   "seconds": 0.2
   },
   "Byblos": {
    "url": "https://www.byblosbankarmenia.am/en",
