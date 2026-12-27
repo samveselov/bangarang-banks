@@ -1,5 +1,5 @@
 {
- "time": "2026-12-26T14:12:20+00:00",
+ "time": "2026-12-27T14:36:14+00:00",
  "banks": {
   "Acba": {
    "url": "https://acba.am/en",
@@ -39,7 +39,7 @@
      ]
     }
    },
-   "seconds": 3.4
+   "seconds": 2.9
   },
   "Evocabank": {
    "url": "https://www.evoca.am/en",
@@ -109,7 +109,7 @@
      ]
     }
    },
-   "seconds": 1.6
+   "seconds": 1.2
   },
   "Araratbank": {
    "url": "https://www.araratbank.am/en/",
@@ -195,7 +195,7 @@
      ]
     }
    },
-   "seconds": 2.2
+   "seconds": 1.5
   },
   "AMIO": {
    "url": "https://amiobank.am/en",
@@ -273,7 +273,7 @@
      ]
     }
    },
-   "seconds": 0.7
+   "seconds": 0.8
   },
   "Armeconombank": {
    "url": "https://www.aeb.am/en",
@@ -347,7 +347,7 @@
      ]
     }
    },
-   "seconds": 2.2
+   "seconds": 1.6
   },
   "Unibank": {
    "url": "https://www.unibank.am/en/",
@@ -409,7 +409,7 @@
      ]
     }
    },
-   "seconds": 1.9
+   "seconds": 1.5
   },
   "VTB Armenia": {
    "url": "https://www.vtb.am/en/currency",
@@ -467,7 +467,7 @@
      ]
     }
    },
-   "seconds": 8.7
+   "seconds": 6.3
   },
   "Converse": {
    "url": "https://conversebank.am/en/exchange-rate/",
@@ -541,7 +541,7 @@
      ]
     }
    },
-   "seconds": 1.3
+   "seconds": 0.9
   },
   "Artsakhbank": {
    "url": "https://www.artsakhbank.am/en",
@@ -601,7 +601,7 @@
      ]
     }
    },
-   "seconds": 0.4
+   "seconds": 0.1
   }
  }
 }
